@@ -9,3 +9,7 @@ Console.WriteLine($"Символов: {doc.CharCount}, слов: {doc.WordCount}
 new WordFrequencyAnalyzer(new StopWordsProvider()).Analyze(doc);
 foreach (var w in doc.TopWords.Take(10))
     Console.WriteLine($"{w.Word} — {w.Count}");
+    var searcher = new PatternSearcher();
+Console.WriteLine($"Найдено 'курс': {searcher.SearchPhrase(doc, "курс").Count}");
+foreach (var m in searcher.SearchRegex(doc, @"\bкурс\w*"))
+    Console.WriteLine(m.Context);
