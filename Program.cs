@@ -12,4 +12,3 @@ foreach (var path in new[] { "samples/sample1.txt", "samples/sample2.txt" })
     foreach (var a in analyzers) a.Analyze(d);
     docs.Add(d);
 }
-Console.WriteLine(new DocumentComparer().BuildTable(docs));
