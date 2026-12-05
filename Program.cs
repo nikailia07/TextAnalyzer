@@ -1,14 +1,16 @@
 ﻿using System.Text;
-using TextAnalyzer.Models;
-using TextAnalyzer.Services;
+using TextAnalyzer.UI;
 
 Console.OutputEncoding = Encoding.UTF8;
+Console.InputEncoding = Encoding.UTF8;
 
-var analyzers = new List<IAnalyzer> { new BasicAnalyzer(), new WordFrequencyAnalyzer(new StopWordsProvider()) };
-var docs = new List<DocumentInfo>();
-foreach (var path in new[] { "samples/sample1.txt", "samples/sample2.txt" })
+try
 {
-    var d = DocumentLoader.Load(path);
-    foreach (var a in analyzers) a.Analyze(d);
-    docs.Add(d);
+    new ConsoleMenu().Run();
+}
+catch (Exception ex)
+{
+    Console.ForegroundColor = ConsoleColor.Red;
+    Console.WriteLine($"Критическая ошибка: {ex.Message}");
+    Console.ResetColor();
 }
